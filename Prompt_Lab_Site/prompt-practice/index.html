@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Lab — Тренажёр и тест по запросам к ИИ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-mark">PL</span>
+        <div>
+          <strong>Prompt Lab</strong>
+          <span>Тренажёр по запросам к ИИ</span>
+        </div>
+      </div>
+      <nav class="tabs" id="mainTabs">
+        <button class="tab active" data-tab="learn">Обучение</button>
+        <button class="tab" data-tab="builder">Конструктор</button>
+        <button class="tab" data-tab="practice">Тренажёр</button>
+        <button class="tab" data-tab="test">Тест</button>
+        <button class="tab tab-admin" data-tab="admin">Админ</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="learn" class="panel active">
+      <div class="hero">
+        <h1>Как правильно задавать вопросы ИИ</h1>
+        <p>Короткая теория, формула сильного промпта и практика. Сначала разберитесь в принципах — потом проверьте себя в тесте.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-num">01</div>
+          <h3>Ясность</h3>
+          <p>Чем конкретнее запрос, тем точнее ответ. Избегайте общих фраз вроде «напиши что-нибудь».</p>
+        </article>
+        <article class="card">
+          <div class="card-num">02</div>
+          <h3>Контекст</h3>
+          <p>Укажите роль, аудиторию, цель и ограничения. ИИ не угадывает — он следует инструкциям.</p>
+        </article>
+        <article class="card">
+          <div class="card-num">03</div>
+          <h3>Формат</h3>
+          <p>Скажите, в каком виде нужен ответ: список, таблица, код, эссе, пошаговое решение.</p>
+        </article>
+      </div>
+
+      <div class="formula-box">
+        <h2>Формула сильного промпта</h2>
+        <div class="formula-line">РОЛЬ + ЗАДАЧА + КОНТЕКСТ + ФОРМАТ + ОГРАНИЧЕНИЯ + ПРИМЕР</div>
+        <div class="formula-grid">
+          <div><b>Роль</b><span>Кто отвечает?</span></div>
+          <div><b>Задача</b><span>Что сделать?</span></div>
+          <div><b>Контекст</b><span>Для кого и зачем?</span></div>
+          <div><b>Формат</b><span>Как оформить?</span></div>
+          <div><b>Ограничения</b><span>Чего избегать?</span></div>
+          <div><b>Пример</b><span>Образец ответа</span></div>
+        </div>
+      </div>
+
+      <div class="example-compare">
+        <div class="bad">
+          <h4>Плохо</h4>
+          <p>«Расскажи про искусственный интеллект»</p>
+        </div>
+        <div class="good">
+          <h4>Хорошо</h4>
+          <p>«Объясни простыми словами, что такое нейросети, для ученика 9 класса. Приведи 2 бытовых примера. Ответ — до 250 слов.»</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="builder" class="panel">
+      <div class="section-head">
+        <h2>Конструктор промпта</h2>
+        <p>Заполните поля — готовый запрос появится ниже. Можно скопировать и вставить в любой ИИ.</p>
+      </div>
+      <div class="builder-grid">
+        <label>Роль ИИ<input id="role" placeholder="Например: учитель математики" /></label>
+        <label>Задача<input id="task" placeholder="Например: объяснить тему" /></label>
+        <label>Контекст / аудитория<input id="context" placeholder="Для кого и зачем" /></label>
+        <label>Формат ответа<input id="format" placeholder="Список, объём, структура" /></label>
+        <label>Тон
+          <select id="tone">
+            <option value="">— выберите —</option>
+            <option>дружелюбный</option>
+            <option>нейтральный</option>
+            <option>экспертный</option>
+            <option>простой, как для новичка</option>
+          </select>
+        </label>
+        <label>Ограничения<input id="constraints" placeholder="Без сложных терминов, без воды..." /></label>
+      </div>
+      <div class="result-card">
+        <div class="result-top">
+          <h3>Ваш промпт</h3>
+          <button class="btn ghost" id="copyBtn">Копировать</button>
+        </div>
+        <pre id="promptResult">Заполните поля выше...</pre>
+      </div>
+    </section>
+
+    <section id="practice" class="panel">
+      <div class="section-head">
+        <h2>Тренажёр</h2>
+        <p>Улучшите слабый запрос. Система проверит, есть ли в нём важные элементы формулы.</p>
+      </div>
+      <div class="practice-card">
+        <div class="badge">Задание <span id="exNum">1</span> / <span id="exTotal">3</span></div>
+        <p class="muted">Исходный промпт:</p>
+        <blockquote id="originalPrompt"></blockquote>
+        <label class="block-label">Ваша улучшенная версия</label>
+        <textarea id="userPrompt" rows="5" placeholder="Напишите улучшенный промпт..."></textarea>
+        <div class="row-actions">
+          <button class="btn primary" id="checkBtn">Проверить</button>
+          <button class="btn ghost" id="nextBtn" hidden>Следующее</button>
+        </div>
+        <div id="feedback" class="feedback" hidden></div>
+      </div>
+    </section>
+
+    <section id="test" class="panel">
+      <div class="section-head">
+        <h2>Тест по prompt engineering</h2>
+        <p>10 вопросов. После прохождения результат сохранится в этом браузере и будет виден в админ-панели.</p>
+      </div>
+      <div id="testIntro" class="test-box">
+        <label class="block-label">Ваше имя или никнейм</label>
+        <input id="respondentName" placeholder="Например: Анна" />
+        <button class="btn primary" id="startTestBtn" style="margin-top:1rem">Начать тест</button>
+      </div>
+      <div id="testQuiz" class="test-box" hidden>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p class="muted" id="qCounter"></p>
+        <h3 id="qText"></h3>
+        <div id="qOptions" class="options"></div>
+        <button class="btn primary" id="nextQBtn" disabled>Далее</button>
+      </div>
+      <div id="testResult" class="test-box" hidden>
+        <h3>Результат</h3>
+        <p id="scoreText" class="score"></p>
+        <p id="scoreHint" class="muted"></p>
+        <button class="btn ghost" id="retryTestBtn">Пройти ещё раз</button>
+      </div>
+    </section>
+
+    <section id="admin" class="panel">
+      <div class="section-head">
+        <h2>Админ-панель</h2>
+        <p>Доступ только по паролю. Здесь видны результаты тестов, сохранённые в этом браузере.</p>
+      </div>
+      <div id="adminLogin" class="test-box">
+        <label class="block-label">Пароль администратора</label>
+        <input id="adminPass" type="password" placeholder="Введите пароль" />
+        <button class="btn primary" id="adminLoginBtn" style="margin-top:1rem">Войти</button>
+        <p class="hint">Пароль по умолчанию: <code>prompt2026</code></p>
+      </div>
+      <div id="adminDash" hidden>
+        <div class="admin-stats">
+          <div class="stat"><span id="statTotal">0</span><small>прохождений</small></div>
+          <div class="stat"><span id="statAvg">0%</span><small>средний балл</small></div>
+          <div class="stat"><span id="statBest">0%</span><small>лучший результат</small></div>
+        </div>
+        <div class="admin-toolbar">
+          <button class="btn ghost" id="refreshAdmin">Обновить</button>
+          <button class="btn danger" id="clearResults">Очистить все результаты</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Балл</th>
+                <th>Дата</th>
+                <th>Детали ответов</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Без сервера данные хранятся только в браузере на этом устройстве. Для сбора ответов разных людей нужен хостинг с базой данных.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Prompt Lab · Учебный тренажёр по формулировке запросов к ИИ</div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
